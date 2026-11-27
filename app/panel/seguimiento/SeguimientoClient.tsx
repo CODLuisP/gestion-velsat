@@ -167,7 +167,7 @@ export default function SeguimientoClient({ role }: Props) {
 
       {/* ---------- CONTENIDO ---------- */}
       <div className="flex-1 min-h-0 p-6 overflow-hidden">
-        <div className="h-full flex rounded-[12px] overflow-hidden border border-[#26272B] bg-[#161719]">
+        <div className="h-full flex rounded-xl overflow-hidden border border-[#26272B] bg-[#161719]">
           {/* ---------- LISTA ---------- */}
           <aside className="w-[320px] shrink-0 flex flex-col min-h-0 bg-[#1C1C1E] border-r border-[#26272B]">
             <div className="p-3 border-b border-[#26272B]">
@@ -181,7 +181,7 @@ export default function SeguimientoClient({ role }: Props) {
                   placeholder="Buscar dispositivos"
                   value={busqueda}
                   onChange={(e) => setBusqueda(e.target.value)}
-                  className="w-full h-[38px] pl-9 pr-3.5 bg-[#121214] border border-[#2D2E32] rounded-[8px] text-[13px] text-[#ECECEE] placeholder-[#76777C] outline-none transition-colors focus:border-[#F05A28]"
+                  className="w-full h-9.5 pl-9 pr-3.5 bg-[#121214] border border-[#2D2E32] rounded-lg text-[13px] text-[#ECECEE] placeholder-[#76777C] outline-none transition-colors focus:border-[#F05A28]"
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function SeguimientoClient({ role }: Props) {
               onSelect={seleccionar}
             >
             {seleccionada && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[1000] w-[300px] max-w-[calc(100%-32px)] rounded-[6px] bg-[#1C1C1E] border border-[#2D2E32] shadow-xl text-[13px]">
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-1000 w-75 max-w-[calc(100%-32px)] rounded-md bg-[#1C1C1E] border border-[#2D2E32] shadow-xl text-[13px]">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-[#2D2E32]">
                   <span className="font-semibold text-[#ECECEE]">{seleccionada.deviceID}</span>
                   <button

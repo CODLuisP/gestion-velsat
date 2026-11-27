@@ -239,7 +239,7 @@ export default function UnidadesConexClient({ role }: Props) {
       <div className="flex-1 min-h-0 p-6 overflow-hidden">
         <TablaBase
           leftActions={
-            <div className="relative w-[460px]">
+            <div className="relative w-115">
               <Search
                 size={15}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[#76777C] pointer-events-none"
@@ -249,7 +249,7 @@ export default function UnidadesConexClient({ role }: Props) {
                 placeholder="Buscar por Placa, Usuario, Modelo, IMEI o T. Desconex. (0D 2H 3M)"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-full h-[36px] pl-9 pr-3.5 bg-[#121214] border border-[#2D2E32] rounded-[8px] text-[13px] text-[#ECECEE] placeholder-[#76777C] outline-none transition-colors focus:border-[#F05A28]"
+                className="w-full h-9 pl-9 pr-3.5 bg-[#121214] border border-[#2D2E32] rounded-lg text-[13px] text-[#ECECEE] placeholder-[#76777C] outline-none transition-colors focus:border-[#F05A28]"
               />
             </div>
           }
@@ -258,7 +258,7 @@ export default function UnidadesConexClient({ role }: Props) {
               <button
                 type="button"
                 onClick={exportarExcel}
-                className="h-[36px] px-3.5 rounded-[8px] bg-[#161719] border border-[#26272B] text-[#ECECEE] hover:bg-[#212226] hover:border-[#2D2E32] transition-colors text-[13px] font-medium flex items-center gap-2 cursor-pointer"
+                className="h-9 px-3.5 rounded-lg bg-[#161719] border border-[#26272B] text-[#ECECEE] hover:bg-[#212226] hover:border-[#2D2E32] transition-colors text-[13px] font-medium flex items-center gap-2 cursor-pointer"
               >
                 <Download size={15} />
                 <span>Exportar</span>
@@ -268,7 +268,7 @@ export default function UnidadesConexClient({ role }: Props) {
                 type="button"
                 onClick={() => mutate(["unidadesConex", role], undefined, { revalidate: true })}
                 disabled={isLoading}
-                className="h-[36px] px-4 rounded-[8px] bg-[#F05A28] hover:bg-[#FF6A35] text-white font-semibold text-[13px] flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed shadow-none"
+                className="h-9 px-4 rounded-lg bg-[#F05A28] hover:bg-[#FF6A35] text-white font-semibold text-[13px] flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed shadow-none"
               >
                 <RefreshCw
                   size={14}
