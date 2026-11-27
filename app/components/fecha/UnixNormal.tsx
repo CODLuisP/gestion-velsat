@@ -4,6 +4,22 @@ interface UnixNormalProps {
   diffWithStatus?: boolean;
 }
 
+const TEN_MINUTES_MS = 10 * 60 * 1000;
+
+// Tiempo transcurrido desde un timestamp Unix (segundos) hasta ahora
+export function getTiempoDesconexion(creationTime: number) {
+  const diffMs = Math.max(0, Date.now() - Number(creationTime) * 1000);
+  const totalMinutes = Math.floor(diffMs / (1000 * 60));
+  const totalHours = Math.floor(totalMinutes / 60);
+
+  return {
+    isConnected: diffMs <= TEN_MINUTES_MS,
+    days: Math.floor(totalHours / 24),
+    hours: totalHours % 24,
+    minutes: totalMinutes % 60,
+  };
+}
+
 export default function UnixNormal({
   creationTime,
   show = "date",
@@ -26,18 +42,8 @@ export default function UnixNormal({
   const formattedTimeSegundos = `${hours}:${minutes}:${seconds}`;
 
   // Diferencia con hora actual
-  const now = new Date();
-  let diffMs = now.getTime() - date.getTime();
-  if (diffMs < 0) diffMs = 0;
-
-  const TEN_MINUTES_MS = 10 * 60 * 1000;
-  const isConnected = diffMs <= TEN_MINUTES_MS;
-
-  const totalMinutes = Math.floor(diffMs / (1000 * 60));
-  const totalHours = Math.floor(totalMinutes / 60);
-  const days = Math.floor(totalHours / 24);
-  const hoursDiff = totalHours % 24;
-  const minutesDiff = totalMinutes % 60;
+  const { isConnected, days, hours: hoursDiff, minutes: minutesDiff } =
+    getTiempoDesconexion(unixTimestamp);
 
   const diffFormatted = `${days}D ${hoursDiff}H ${minutesDiff}M`;
 

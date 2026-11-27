@@ -8,7 +8,7 @@ import axios from "axios";
 import { VehiculoConDescon } from "@/app/interfaces/vehiculo.interface";
 import { Role } from "@/app/constants/roles";
 import { getUnidadesConexApi } from "@/app/services/unidadesConexApi";
-import UnixNormal from "@/app/components/fecha/UnixNormal";
+import UnixNormal, { getTiempoDesconexion } from "@/app/components/fecha/UnixNormal";
 import ColumnFilterHeader from "@/app/components/tablas/ColumnFilterHeader";
 import PanelHeader from "@/app/components/nav/PanelHeader";
 import * as XLSX from "xlsx";
@@ -61,12 +61,32 @@ export default function UnidadesConexClient({ role }: Props) {
   );
 
   const vehiculosFiltrados = useMemo(() => {
+    // Búsqueda por tiempo de desconexión: "0D", "0D 2H" o "0D 2H 3M"
+    const duracion = busqueda
+      .trim()
+      .match(/^(\d+)\s*d(?:\s*(\d+)\s*h?(?:\s*(\d+)\s*m?)?)?$/i);
+
+    // Solo se comparan las partes escritas (2H 3M no coincide con 2H 30M)
+    const coincideDuracion = (u: VehiculoConDescon) => {
+      if (!duracion) return false;
+      const t = getTiempoDesconexion(u.lastGPSTimestamp);
+      if (t.isConnected) return false;
+
+      const [, d, h, m] = duracion;
+      return (
+        t.days === Number(d) &&
+        (h === undefined || t.hours === Number(h)) &&
+        (m === undefined || t.minutes === Number(m))
+      );
+    };
+
     return vehiculosConex.filter((u) => {
       if (filtroPlaca && !filtroPlaca.has(u.deviceID)) return false;
       if (filtroUsuario && !filtroUsuario.has(u.accountID)) return false;
       if (filtroModelo && !filtroModelo.has(getModeloLabel(u))) return false;
 
       if (!busqueda) return true;
+      if (coincideDuracion(u)) return true;
       const texto = [
         u.deviceID,
         u.accountID,
@@ -219,14 +239,14 @@ export default function UnidadesConexClient({ role }: Props) {
       <div className="flex-1 min-h-0 p-6 overflow-hidden">
         <TablaBase
           leftActions={
-            <div className="relative w-[380px]">
+            <div className="relative w-[460px]">
               <Search
                 size={15}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[#76777C] pointer-events-none"
               />
               <input
                 type="search"
-                placeholder="Buscar por Placa, Usuario, Modelo o IMEI"
+                placeholder="Buscar por Placa, Usuario, Modelo, IMEI o T. Desconex. (0D 2H 3M)"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 className="w-full h-[36px] pl-9 pr-3.5 bg-[#121214] border border-[#2D2E32] rounded-[8px] text-[13px] text-[#ECECEE] placeholder-[#76777C] outline-none transition-colors focus:border-[#F05A28]"
